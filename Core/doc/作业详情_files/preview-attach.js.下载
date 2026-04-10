@@ -1,0 +1,140 @@
+$(document).ready(function () {
+    $(".attachNew").each(function (index, element) {
+        var element = $(this).children("span:first");
+        var objectId = $(element).attr("data");
+        var url = ServerHost.mooc1Domain + "/ueditorupload/read?objectId=" + objectId;
+        $(element).parent().click(function () {
+            read(url);
+        });
+    });
+    $(".attachUrl span:first-child").each(function (index, element) {
+        var url = $(this).attr("data");
+        $(this).parent().click(function () {
+            window.open(url, '_blank').location;
+        });
+    });
+
+    $(".attachZT span:first-child").each(function (index, element) {
+        var url = $(this).attr("data");
+        $(this).parent().click(function () {
+            window.open(url, '_blank').location;
+        });
+    });
+
+    $(".attach a").each(function (index, element) {
+        var url = $(this).attr("href");
+        if (url == undefined || url == null) {
+        } else {
+            if (url.search("objectId") > -1) {
+                var objectId = url.substr(url.search("objectId") + 9);
+                $(element).attr("href", "javascript:void(0)")
+                var newUrl = ServerHost.mooc1Domain + "/ueditorupload/read?objectId=" + objectId;
+                $(element).parent().click(function () {
+                    read(newUrl)
+                });
+            }
+        }
+    });
+
+    function read(url) {
+        var formId = "virtualReadFormId";
+        if (typeof url == "undefined") {
+            url = "";
+        }
+        var form = $('#' + formId);
+
+        if (form.length > 0) {
+            form.remove();
+        }
+        form = $("<form/>").attr("id", formId).attr("action", url).attr("method",
+            "POST").attr("target", "_blank");
+        form.appendTo($("body"));
+        form.submit().remove();
+    }
+
+    window.addEventListener("message", function (event) {
+        if (undefined == event) {
+            return;
+        }
+        var data = event.data;
+        if (undefined == data) {
+            return;
+        }
+        var type = data.type;
+
+        if (undefined != type && type == "downloadUrl") {
+            var downloadUrl = data.downloadUrl || "javascript:;";
+            if (downloadUrl == "javascript:;") {
+                $("#playCurrentPageContainer .Downloadbtn").hide();
+            }
+
+            $("#playCurrentPageContainer .Downloadbtn").attr("href", downloadUrl);
+            return;
+        }
+
+        if (undefined == type || type != "attach") {
+            return;
+        }
+        var name = data.name;
+        if (undefined == name) {
+            return;
+        }
+        var content = decodeURIComponent(atob(name));
+        var obj = JSON.parse(content);
+        var objectid = obj.objectid;
+        var dataName = obj.name;
+        try {
+            dataName = encodeURIComponent(dataName);
+        } catch (err) {}
+        var dataType = obj.type;
+        if (dataType == "url" || dataType == "note" || dataType == "zt" || dataType == "periodical") {
+            var url = obj.url;
+            window.open(url, '_blank').location;
+            return;
+        }
+
+        var url = ServerHost.mooc1Domain + "/ueditorupload/read?objectId=" + objectid + "&fileOriName=" + dataName;
+        var playCurrentPage = $("#playCurrentPage").val() || false;
+        var videoType = ["avi", "rmvb", "rm", "3gp", "3gpp", "mpg", "mpeg", "mov", "wmv", "asf", "mkv", "mp4", "vob", "f4v",
+            "flv", "m4a", "M4A", "webm", "ogg", "ogv", "m2ts", "mts", "mxf", "ts"];
+        if (playCurrentPage == "true" && existType(dataType, videoType)) {
+            url = ServerHost.mooc1Domain + "/ueditorupload/read?objectId=" + objectid + "&playCurrentPage=true&fileOriName=" + dataName
+            var playHtml = '<iframe allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"' +
+                ' scrolling="no" id="qbankVideo" width="100%" height="100%" frameborder="0" src=' + url + '></iframe>';
+            $("#playCurrentPageContainer .Closebtn").after(playHtml);
+            $("#playCurrentPageContainer").show();
+            return;
+        }
+        read(url);
+    });
+
+    function existType(type, arrayName) {
+        for (var i = 0; i < arrayName.length; i++) {
+            if (arrayName[i] === type) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    $("#playCurrentPageContainer .Closebtn").on("click", function () {
+        $("#playCurrentPageContainer iframe").remove();
+        $('#playCurrentPageContainer').hide();
+    });
+
+    // ai出题页面附件预览
+    $(document).on("click", ".attachment-generate-div .attach-item", function () {
+        var objectId = $(this).attr("data");
+        if (typeof objectId == "undefined" || objectId == "") {
+            return;
+        }
+        var dataName = $(this).find(".attach-name").text();
+        if (typeof dataName != "undefined" && dataName != "") {
+            dataName = encodeURIComponent(dataName);
+        } else {
+            dataName = "";
+        }
+        var url = ServerHost.mooc1Domain + "/ueditorupload/read?objectId=" + objectId+"&fileOriName=" + dataName;;
+        read(url);
+    });
+});

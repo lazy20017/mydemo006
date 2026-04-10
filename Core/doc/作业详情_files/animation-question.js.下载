@@ -1,0 +1,79 @@
+function initClock(clockData, clockDom) {
+    var timeArray = [];
+    for (i in clockData) {
+        var item = clockData[i];
+        var hour = item.hour;
+        var minute = item.minute;
+        var data = [];
+        data.push(hour);
+        data.push(minute);
+        timeArray.push(data);
+    }
+    var dataArray = [];
+    for (i in timeArray) {
+        var hourData = Number(timeArray[i][0]) * 30 + Number(timeArray[i][1]) / 2;
+        var minuteData = Number(timeArray[i][1]) * 6;
+        var data = [];
+        data.push(hourData);
+        data.push(minuteData);
+        dataArray.push(data);
+    }
+    $(clockDom).find(".clock-item").each(function (index, item) {
+        $(item).find('.hour-line').css({
+            "transform": "rotate(" + dataArray[index][0] + "deg)"
+        });
+        $(item).find('.minute-line').css({
+            "transform": "rotate(" + dataArray[index][1] + "deg)"
+        });
+    });
+}
+
+function setClockType(obj) {
+    var clockType = $(obj).attr("data");
+    var oldClockType = $("#clockType").val();
+    if (clockType == oldClockType) {
+        return;
+    }
+    $("#clockType").val(clockType);
+
+    $(".dh_check").removeClass("dh_checked");
+    $(obj).addClass("dh_checked");
+}
+
+function deleteClock(obj) {
+    if ($(".clockItem").length == 1) {
+        $.toast({
+            type: "notice",
+            content: "至少保留一个选项"
+        });
+        return;
+    }
+
+    $(obj).parent(".clockItem").remove();
+
+    var count = 1;
+    $(".clockItem").each(function () {
+        $(this).find(".clockCount").html(count);
+        count++;
+    });
+}
+
+function addClockOption() {
+    var count = $(".clockItem").length;
+    if (count == 3) {
+        $.toast({
+            type: "notice",
+            content: "无法添加更多"
+        });
+        return;
+    }
+    count += 1;
+    var clockDom = $("#clockTpl").jqote(count);
+    $(".clockItem").last().after(clockDom);
+    $(".clockHands").niceScroll({
+        cursorborder: "",
+        cursorwidth: "8px",
+        cursorcolor: "#E6ECF5",
+        boxzoom: false
+    });
+}

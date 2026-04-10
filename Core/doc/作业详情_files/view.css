@@ -1,0 +1,131 @@
+@charset "utf-8";
+/* CSS Document */
+@font-face
+{
+font-family: din;
+src: url(/mooc2-ans/css/work/fonts/D-DINExp.otf);
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+ 
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+.newLeft{-webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;}
+
+/*9.3查看作业*/
+.lookTask{padding:30px 40px;width:1120px;background:#fff;border-radius:8px;margin:30px auto}
+.lookTit{width:1008px;font-size:18px;color:#181E33;line-height:25px;font-weight:bold}
+.answerShow{padding-top:14px;font-size:16px;}
+.answerShow i{margin-top:3px;}
+.check_dx{display:inline-block;width:18px;height:18px;background:url(/mooc2-ans/images/work/dxcheck.png) no-repeat;background-size:100%;float:left;margin-right:10px}
+.checked_dx{background:url(/mooc2-ans/images/work/dxchecked.png) no-repeat;background-size:100%;}
+.typeDiv{margin-top:30px;}
+.title{color:#181E33;font-size:16px;font-weight:bold;line-height:22px;}
+/*设置字体遮挡问题去掉 line-height:20px*/
+.stem_con{padding:16px 0;font-size:14px;}
+/* .stem_con p{display:inline} */
+.stem_answer {color:#181E33;font-size:14px;}
+.answer_p{width:1086px;}
+.marBom16{margin-bottom:16px;}
+/*设置字体遮挡问题去掉 line-height:20px*/
+.answer_tit{font-size:14px;color:#181E33;padding-bottom:8px;font-weight:bold}
+.answer_tit p{font-weight:normal;}
+.complete_bom{padding-bottom:8px;}
+.complete_bom span.wid70_sp{font-weight:bold;color:#A8A8B3;font-size:13px;width:70px;}
+
+.answer1050 {
+    width: 1050px;
+    font-size: 13px; /*padding-top:3px;*/
+}
+.complete{ box-sizing:border-box;-moz-box-sizing:border-box; -webkit-box-sizing:border-box; border:1px solid #fff }
+.complete:hover{border:1px dashed #94C1FF; }
+.tiankong{display:inline-block;width:54px;height:40px;line-height:40px;font-size:14px;color:#646873}
+.tiankong_con{width:1050px;}
+.em_wid_28{display:inline-block;width:28px;line-height:22px;}
+.p_wid1000{width:1020px;}
+.judge{font-size:14px;color:#181E33;line-height:40px;}
+
+.num_option{width:20px;display:inline-block}
+.team_tit{font-size:14px;color:#646873;padding-bottom:20px;}
+.team_tit span{color:#A8A8B3;font-size:12px;}
+.line_answer_ct{margin-bottom:12px;padding-left:5px;}
+.line_answer_div  .line_answer_ct span{font-weight:normal}
+.line_option{display:inline-block;width:30px;line-height:26px;color:#181E33;font-size:14px;}
+.line_center{display:inline-block;width:28px;height:10px;border-top:1px solid #E1E1E5;margin:13px 12px 0 0}
+.line_wid_550{width:550px;}
+.wid450{width:450px;}
+.lineCt{padding-bottom:5px;overflow:hidden}
+.lineCt > span{display:inline-block;width:30px;}
+/*.line_answer_div{padding-top:20px;}*/
+.lineColor_deep{border-top:1px solid #181E33;}
+.line_option_answer{display:inline-block;padding-left:10px;line-height:26px;color:#181E33;}
+
+.line_answer_div span{font-weight:bold;line-height:24px;font-size:14px;}
+.filling_num{width:34px;font-size:14px;}
+.answer_tit .answer_span{display:inline-block;padding-right:15px;font-weight:normal}
+.audiobox{padding-bottom:15px;margin-top:-5px;}
+.reader_answer_tit{font-size:14px;padding-bottom:16px}
+.reader_answer_tit p{display:inline}
+.read_type{color:#A8A8B3}
+.reading_answer{padding-bottom:10px}
+.Padleft25{padding-left:25px;}
+.answer_p_1050{width:1050px}
+.num_option_tk{font-weight:bold;font-size:14px;}
+.program_answer{padding-left:30px;}
+.program_answer_top{padding-bottom:20px}
+.program_answer_font{font-weight:bold;font-size:14px;color:#181E33;min-width:42px;margin-right:4px}
+.grogram_answer_right{font-size:14px;color:#181E33;width:760px}
+.grogram_answer_right code{font-family:Microsoft Yahei}
+.grogram_answer_output{width:60px;font-size:14px;color:#A8A8B3}
+.grogram_example_answer{width:640px;padding-left: 10px;}
+
+.imgCon{max-width:600px;margin-top:10px;}
+
+.fontWeight{font-weight:bold}
+
+
+/*组件*/
+.Enclosure{width:600px;}
+.controlTop{ margin-top:10px;}
+.control_pic img{ max-width:600px;}
+.control_file{ background:#F7F8FA; padding:14px 16px; zoom:1; overflow:hidden; cursor:pointer;border-radius:4px;width:568px}
+.control_file:hover{ background:#F5F7FC;}
+.control_file:hover dt{ color:#3A4B87;}
+.control_file:hover dd{ color:#C7C8D4;}
+.control_icon{ width:42px; height:42px; overflow:hidden; margin-right:14px;border-radius:4px;overflow:hidden}
+.control_icon img{ width:42px; height:42px; display:block;}
+.control_radius4{ border-radius:4px;}
+.control_radius50{ border-radius:50%;}
+.control_text{ min-height:42px; display:table-cell; vertical-align:middle;
+	display:-webkit-box; -webkit-box-pack:center; -webkit-box-orient:vertical; display:-moz-box; -moz-box-pack:center; -moz-box-orient:vertical;/*兼容火狐*/
+}
+.control_middle{ -webkit-box-flex:1; width:662px\0;
+	display:-webkit-box; -webkit-box-pack:center; -webkit-box-orient:vertical; display:-moz-box; -moz-box-pack:center; -moz-box-orient:vertical;/*兼容火狐*/
+}
+.control_middle dt{ padding-right:72px; padding-right:0\9; line-height:20px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;}
+.control_middle dd{ padding-right:72px; padding-right:0\9; line-height:18px; margin-top:4px; font-size:12px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;}
+.mark_suke_anme{ max-width:610px; display:inline-block; vertical-align:middle; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;}
+.mark_suke{ width:36px; height:20px; line-height:20px; margin-left:10px; background:#61A8FF; font-size:12px; color:#FFFFFF; border-radius:4px; display:inline-block; vertical-align:middle; text-align:center;}
+.martop10{margin-top:10px;}
+.control_file_455{width:455px;}
+
+/*2020.10.10B型题新加样式*/
+.B-info{font-size:14px;color:#A8A8B3;padding-bottom:20px;}
+.B_stem{padding:20px 0}
+.B_stem p{font-size:14px;color:#181E33;padding-bottom:16px;line-height:20px;}
+.B_answer_tit{font-weight:600;font-size:14px;padding-bottom:10px;overflow:hidden}
+.B_answer_tit p{display:inline-block}
+.B_answer_tit p span{display:inline-block;padding:0 13px;}
+
+
+.spanYellow{color:#F28B24;padding:0 5px;}
+
+.combined-tit p {
+    display: block !important;
+}
